@@ -22,16 +22,7 @@ The look and brand are described in [docs/DESIGN.md](docs/DESIGN.md).
 | Period ribbon | Exceptions per tested month under the top bar on every screen; the August spike stands out and each month links to its queue | Same snapshot as coverage |
 | Sample / Live switch | Header switch that always shows the mode. Live with no connection shows setup steps instead of asking for credentials. AI steps show staged progress; in Sample mode a recorded answer arrives after 4–8 seconds | `/api/mode`; live calls report measured latency and never fall back to sample data |
 
-### Story on this synthetic data set
-
-1. **From sample to population.** Coverage shows 1,930 records tested in October where the old samples checked 230.
-2. **The August spike.** PY-01 (dual approval on wires over $250,000) finds 92 exceptions in August against 5 in July, about 18x.
-3. **A data problem, not a control failure.** 91 of the 92 come from one feed batch, `WIRE-202608-03`, where the data metric function shows the second-approver field blank on 91% of large wires (baseline 0.64%). The triage agent finds the same thing with its feed-quality tool and routes the ticket to Data Engineering.
-4. **A real exception.** AC-01 finds terminated employees who kept access for more than 30 days. The agent routes one to Identity & Access Management.
-5. **Duplicates.** Three tickets describe the August spike; `AI_SIMILARITY` ranks them first for each other (0.72–0.76). Unrelated tickets can score almost as high, so the app ranks candidates and the reviewer picks the original.
-6. **Evidence.** The August pack lists each run's query ID and recounts the source table as of the run with Time Travel.
-
-These counts are planted stories on this synthetic data set. See [data/README.md](data/README.md).
+The synthetic data carries planted stories, including an August exception spike that turns out to be a feed defect; see [data/README.md](data/README.md).
 
 ## Prerequisites
 
@@ -149,9 +140,21 @@ Before you show this to anyone or adapt it, check:
 - "Connect the triage agent to my ticketing export and propose routing rules. Keep a human approval on every action."
 - "Add a data metric function for each source feed and alert on freshness and null-rate changes."
 
+For the full walkthrough, see [Build it with CoCo](BUILD-GUIDE.md#build-it-with-coco).
+
+## How it works
+
+- **Controls are data.** Each automated control is a row in `CONTROLS` with population and exception SQL; `RUN_CONTROL_TESTS` runs them over the full population and records each query ID.
+- **Data issue or control failure.** Data metric functions measure each wire feed batch, so a feed defect is flagged before an exception spike is treated as a control failure.
+- **AI suggests, people decide.** `AI_COMPLETE`, `AI_CLASSIFY`, `AI_SIMILARITY`, and the read-only `TRIAGE_AGENT` propose; every disposition and route needs approval.
+- **Reproducible evidence.** Query IDs and a Time Travel recount let an examiner check each run.
+
+For the architecture, KPI definitions, and how to adapt the pack with Cortex Code, see [BUILD-GUIDE.md](BUILD-GUIDE.md).
+
 ## Project layout
 
 ```text
+BUILD-GUIDE.md       Architecture, KPI definitions, build with CoCo, map your data
 app/                 Next.js App Router pages and the /api/data route; globals.css holds the design tokens
 components/          Shell (top bar, period ribbon), AiPanel (staged steps, streaming reveal), ModeSwitch, ui kit
 lib/cct-data.ts      Data interface used by every screen
