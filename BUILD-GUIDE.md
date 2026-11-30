@@ -79,7 +79,7 @@ flowchart LR
 | Feed anomaly | Batch flagged as a data problem | `metric_value > GREATEST(10, 5 * baseline_value)` | `FEED_QUALITY` | Exception queue | `WIRE-202608-03` flagged (story 3) |
 | Duplicate score | Similarity between two intake tickets | `ROUND(AI_SIMILARITY(text, title || '. ' || description), 3)` | `WORK_ITEMS` | Triage assistant | WI-0101 to WI-0103 rank each other first, 0.72 to 0.76 in Sample mode (story 4) |
 
-Dashes mean the value isn't a planted story; read it in the app. Sample mode replays a live run, so AI outputs in Live mode can differ slightly. Stories 1 and 2 (orphaned access, self-approved wires) are described in [data/README.md](data/README.md).
+Dashes mean the value isn't a planted story; read it in the app. Sample mode replays a live run, so AI outputs in Live mode can differ slightly. Unrelated tickets can score almost as high as duplicates, so the app ranks candidates and the reviewer picks the original. Stories 1 and 2 (orphaned access, self-approved wires) are described in [data/README.md](data/README.md).
 
 ## Build it with CoCo
 
