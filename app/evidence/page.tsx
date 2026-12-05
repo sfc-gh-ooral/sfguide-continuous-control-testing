@@ -76,17 +76,17 @@ function Inner() {
 
       <Sheet pad={false} className="rise" eyebrow={`Run ledger · ${monthLabel(e.period)}`} title="Runs" right={<span className="no-print flex gap-2 flex-wrap"><PoweredBy>Query history</PoweredBy><PoweredBy>Time Travel</PoweredBy></span>}>
         <div className="scroll-x">
-          <table className="tbl">
+          <table className="tbl tbl-stack">
             <thead><tr><th>Control</th><th>Tested</th><th>Exceptions</th><th>Query ID</th><th>Run</th><th>Dispositions</th><th className="no-print">Reproduce</th></tr></thead>
             <tbody>
               {e.runs.map((r) => (
                 <tr key={r.run_id}>
                   <td className="min-w-[200px]"><div className="font-mono text-[12px] font-semibold">{r.control_id}</div><div className="text-[12.5px]">{r.control_name}</div></td>
-                  <td className="num">{r.population_count.toLocaleString()}</td>
-                  <td className="num font-semibold">{r.exception_count}</td>
-                  <td className="font-mono text-[11px] break-all min-w-[150px] max-w-[190px]">{r.query_id}</td>
-                  <td className="text-[12px] whitespace-nowrap">{new Date(r.run_ts).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}<div className="text-muted">{r.run_by} · {r.trigger_type}</div></td>
-                  <td className="text-[12px] space-y-1 min-w-[150px]">{r.dispositions.length ? r.dispositions.map((d) => (
+                  <td data-label="Tested" className="num">{r.population_count.toLocaleString()}</td>
+                  <td data-label="Exceptions" className="num font-semibold">{r.exception_count}</td>
+                  <td data-label="Query ID" className="font-mono text-[11px] break-all min-w-[150px] max-w-[190px]">{r.query_id}</td>
+                  <td data-label="Run" className="text-[12px] whitespace-nowrap">{new Date(r.run_ts).toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' })}<div className="text-muted">{r.run_by} · {r.trigger_type}</div></td>
+                  <td data-label="Dispositions" className="text-[12px] space-y-1 min-w-[150px]">{r.dispositions.length ? r.dispositions.map((d) => (
                     <div key={d.disposition} className="flex items-center gap-1.5 flex-wrap"><Pill tone={dispositionTone(d.disposition)}>{d.disposition}</Pill><span className="num">{d.count}</span>{d.reviewers.length > 0 && <span className="text-muted">· {d.reviewers.join(', ')}</span>}</div>
                   )) : <span className="text-muted">No exceptions</span>}</td>
                   <td className="no-print min-w-[170px]"><Recounter run={r} /></td>

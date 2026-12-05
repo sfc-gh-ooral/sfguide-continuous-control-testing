@@ -115,22 +115,22 @@ function QueueInner() {
           </div>}>
           {rows.length === 0 ? <Empty title="No open clusters match">Clear a filter, or pick another month in the ribbon above.</Empty> : (
             <div className="scroll-x max-h-[620px] overflow-y-auto">
-              <table className="tbl">
+              <table className="tbl tbl-stack">
                 <thead><tr>
-                  <th className="w-8"><input type="checkbox" aria-label="Select all shown" checked={rows.length > 0 && rows.every((r) => sel.has(r.key) || done[r.key])}
+                  <th className="w-8 keep"><input type="checkbox" aria-label="Select all shown" checked={rows.length > 0 && rows.every((r) => sel.has(r.key) || done[r.key])}
                     onChange={(e) => setSel(e.target.checked ? new Set(rows.filter((r) => !done[r.key]).map((r) => r.key)) : new Set())} /></th>
                   <th>Cluster</th><th>Month</th><th>Count</th><th>Severity</th><th>Age</th><th>Signal</th><th /></tr></thead>
                 <tbody>
                   {rows.map((c) => (
                     <tr key={c.key} className={sel.has(c.key) ? 'is-selected' : ''}>
-                      <td><input type="checkbox" aria-label={`Select ${c.control_id} ${c.cluster_key}`} disabled={!!done[c.key]} checked={sel.has(c.key)} onChange={() => toggle(c.key)} /></td>
+                      <td className="cell-select"><input type="checkbox" aria-label={`Select ${c.control_id} ${c.cluster_key}`} disabled={!!done[c.key]} checked={sel.has(c.key)} onChange={() => toggle(c.key)} /></td>
                       <td className="min-w-[240px]"><div className="flex items-center gap-2"><span className="font-mono text-[12px] font-semibold">{c.control_id}</span><span className="text-muted text-[12px] truncate max-w-[260px]">{c.control_name}</span></div>
                         <div className="font-medium">{c.cluster_key}</div></td>
-                      <td className="whitespace-nowrap">{monthLabel(c.period_start)}</td>
-                      <td className="num font-semibold">{c.count.toLocaleString()}</td>
-                      <td><Severity s={c.severity} /></td>
-                      <td className="num text-muted">{c.ageDays} d</td>
-                      <td>{done[c.key] ? <Stamp d={done[c.key]} /> : c.anomaly ? <Pill tone="feed" title={`${c.anomaly.metric_value}% null vs ${c.anomaly.baseline_value}% baseline`}>Feed anomaly · {c.anomaly.metric_value}%</Pill> : <span className="text-muted text-[12px]">–</span>}</td>
+                      <td data-label="Month" className="whitespace-nowrap">{monthLabel(c.period_start)}</td>
+                      <td data-label="Count" className="num font-semibold">{c.count.toLocaleString()}</td>
+                      <td data-label="Severity"><Severity s={c.severity} /></td>
+                      <td data-label="Age" className="num text-muted">{c.ageDays} d</td>
+                      <td data-label="Signal">{done[c.key] ? <Stamp d={done[c.key]} /> : c.anomaly ? <Pill tone="feed" title={`${c.anomaly.metric_value}% null vs ${c.anomaly.baseline_value}% baseline`}>Feed anomaly · {c.anomaly.metric_value}%</Pill> : <span className="text-muted text-[12px]">–</span>}</td>
                       <td><Link href={`/exception?id=${encodeURIComponent(c.ids[0])}`} className="btn btn-sm">Review<ChevronRight className="w-3.5 h-3.5" aria-hidden /></Link></td>
                     </tr>
                   ))}
