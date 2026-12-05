@@ -53,7 +53,7 @@ function PeriodRibbon({ c }: { c?: Coverage }) {
                 <Link href={`/queue?period=${m}`} className="group block rounded-md px-1.5 pt-1 pb-0.5 hover:bg-sheet-2 transition-colors"
                   title={`${monthLabel(m)}: ${totals[i]} exceptions${i === spike ? ' (spike)' : ''}`}>
                   <div className="h-7 flex items-end"><div className={`w-full rounded-sm transition-all ${i === spike ? 'bg-pen' : 'bg-ink/25 group-hover:bg-ink/50'}`} style={{ height: `${Math.max(14, (totals[i] / max) * 100)}%` }} /></div>
-                  <div className={`flex justify-between text-[10.5px] mt-0.5 ${i === spike ? 'text-pen font-semibold' : 'text-muted'}`}>
+                  <div className={`flex justify-between text-[11px] mt-0.5 ${i === spike ? 'text-pen font-semibold' : 'text-muted'}`}>
                     <span>{monthLabel(m).slice(0, 3)}</span><span className="num">{totals[i]}</span>
                   </div>
                 </Link>
@@ -78,7 +78,7 @@ export default function Shell({ children }: { children: ReactNode }) {
             <Link href="/" className="flex items-center gap-2 shrink-0" aria-label="Tallyward home">
               <Logo />
               <span className="leading-none"><span className="cond text-[17px] tracking-tight">Tallyward</span>
-                <span className="hidden md:block text-[10.5px] text-muted mt-0.5">Northwind Financial · 2nd line</span></span>
+                <span className="hidden md:block text-[11px] text-muted mt-0.5">Northwind Financial · 2nd line</span></span>
             </Link>
             <nav aria-label="Sections" className="hidden lg:flex items-center gap-1 ml-4">
               {TABS.map((t) => (

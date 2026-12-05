@@ -153,7 +153,7 @@ export default function CoveragePage() {
           <button key={d} onClick={() => setDomain(d)} aria-pressed={domain === d}
             className={`px-2.5 py-1 rounded-full text-[12px] border transition-colors ${domain === d ? 'bg-ink text-on-ink border-ink' : 'border-rule text-muted hover:text-ink'}`}>{d}</button>))}</div>}>
         <div className="scroll-x max-h-[560px] overflow-y-auto">
-          <table className="tbl">
+          <table className="tbl tbl-stack">
             <thead><tr>{th('control_id', 'Control')}<th>Method</th>{th('population', 'Tested')}{th('exceptions', 'Exceptions')}{th('rate', 'Rate')}<th>Trend</th><th>Owner</th><th>Status</th></tr></thead>
             <tbody>
               {rows.map((x) => {
@@ -162,14 +162,14 @@ export default function CoveragePage() {
                 return (
                   <tr key={x.control_id}>
                     <td className="min-w-[230px]"><div className="font-mono text-[12px] font-semibold">{x.control_id}</div><div>{x.control_name}</div></td>
-                    <td className="text-[12px] whitespace-nowrap">{x.automated ? <span>Monthly · <b>100%</b></span> : <span className="text-muted">Quarterly · n={x.prior_sample_size}</span>}</td>
-                    <td className="num">{x.last ? x.last.population_count.toLocaleString() : <span className="text-muted">{x.prior_sample_size}</span>}</td>
-                    <td className="num">{x.last ? x.last.exception_count : <span className="text-muted">{x.last_sample_exceptions}</span>}</td>
-                    <td className="num">{rate === null ? '–' : `${rate.toFixed(2)}%`}</td>
-                    <td>{x.automated ? <div className="flex items-end gap-[2px] h-6" aria-label={`Trend: ${x.trend.join(', ')}`}>{x.trend.map((v, i) => (
+                    <td data-label="Method" className="text-[12px] whitespace-nowrap">{x.automated ? <span>Monthly · <b>100%</b></span> : <span className="text-muted">Quarterly · n={x.prior_sample_size}</span>}</td>
+                    <td data-label="Tested" className="num">{x.last ? x.last.population_count.toLocaleString() : <span className="text-muted">{x.prior_sample_size}</span>}</td>
+                    <td data-label="Exceptions" className="num">{x.last ? x.last.exception_count : <span className="text-muted">{x.last_sample_exceptions}</span>}</td>
+                    <td data-label="Rate" className="num">{rate === null ? '–' : `${rate.toFixed(2)}%`}</td>
+                    <td data-label="Trend">{x.automated ? <div className="flex items-end gap-[2px] h-6" aria-label={`Trend: ${x.trend.join(', ')}`}>{x.trend.map((v, i) => (
                       <span key={i} className={`w-[5px] rounded-[1px] ${i === x.trend.length - 1 ? 'bg-pen' : 'bg-ink/30'}`} style={{ height: `${Math.max(6, ((v ?? 0) / max) * 100)}%` }} />))}</div> : <span className="text-muted text-[12px]">–</span>}</td>
-                    <td className="text-[12px] whitespace-nowrap">{x.owner_name}<div className="text-muted">{x.team}</div></td>
-                    <td>{x.status === 'Pass' ? <Pill tone="tick">Pass</Pill> : x.status === 'Exceptions' ? (x.open ? <Pill tone="pen">{x.open} open</Pill> : <Pill tone="waive">Reviewed</Pill>) : <Pill>Sampled</Pill>}</td>
+                    <td data-label="Owner" className="text-[12px] whitespace-nowrap">{x.owner_name}<div className="text-muted">{x.team}</div></td>
+                    <td data-label="Status">{x.status === 'Pass' ? <Pill tone="tick">Pass</Pill> : x.status === 'Exceptions' ? (x.open ? <Pill tone="pen">{x.open} open</Pill> : <Pill tone="waive">Reviewed</Pill>) : <Pill>Sampled</Pill>}</td>
                   </tr>
                 );
               })}
