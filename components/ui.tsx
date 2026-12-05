@@ -4,6 +4,7 @@
 import { AlertTriangle, Inbox, X, Zap } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Line, LineChart, ResponsiveContainer } from 'recharts';
+import { useDialogKeys } from '@/lib/use-dialog-keys';
 import type { Disposition, Provenance } from '@/lib/types';
 
 export function Logo({ size = 24 }: { size?: number }) {
@@ -139,11 +140,7 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
 }
 
 export function Drawer({ open, onClose, title, children, wide }: { open: boolean; onClose: () => void; title: ReactNode; children: ReactNode; wide?: boolean }) {
-  useEffect(() => {
-    if (!open) return;
-    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k);
-  }, [open, onClose]);
+  useDialogKeys(open, onClose);
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex justify-end" role="dialog" aria-modal="true">

@@ -80,3 +80,10 @@ Looked at the landing pages and Try apps of Odometer (auto-finance portfolio), C
 ## Landing page (`docs/index.html`)
 
 Same tokens and logo. Hero: problem-first headline ("Quarterly samples miss what the full population shows"), the October comparison (1,930 records tested in full vs. 230 in the old quarterly samples) drawn as two ledger strips (numbers taken from the synthetic data), and two buttons (Try the example, View the repository). Then the five-step story as numbered workpaper tabs, captioned screenshots, how it runs on Snowflake, requirements, cost, disclaimer. Dark mode via `prefers-color-scheme`. No external scripts or fonts.
+
+## Phone and accessibility
+
+- Below md (768px) the three data tables (control library, exception queue, run ledger) stack into one card per row with mono field labels (`.tbl-stack` + `data-label`); at md+ they stay tables. Sorting headers are table-only.
+- Every dialog or drawer uses `lib/use-dialog-keys.ts`: Escape closes, focus moves in, and focus returns to the opener.
+- Minimum text size is 11px; muted text tokens meet WCAG AA on paper and sheet in both themes.
+- No page-level horizontal scroll at 390px; the month strip and section nav scroll inside their own containers.
